@@ -68,8 +68,8 @@ AI redesign. We have not yet measured the engineering time saved.
   [three out of four projects missed their original schedule](https://blogs.sw.siemens.com/verificationhorizons/2026/10/28/are-we-looking-beyond-the-numbers-in-the-2026-functional-verification-study/).
 - **Companies already pay for AI in chip design.** One start-up in this field reports
   [more than 120 deployments at semiconductor companies](https://www.businesswire.com/news/home/20260729819576/en/ChipAgents-Expands-Series-A-Funding-to-$134-Million-as-Demand-Grows-for-Agentic-AI-in-Semiconductor-Design).
-- **Trust is still the open question.** NEBULA is built around it: no AI change to the design is kept
-  without a test and a mathematical proof.
+- **Trust is still the open question.** NEBULA is built around it: no AI change to the design
+  code is kept without a test and a mathematical proof.
 
 **Who it is for:** chip design start-ups with few timing experts, companies that sell reusable chip
 blocks, and, later, large chip companies.
