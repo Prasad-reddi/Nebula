@@ -1,21 +1,73 @@
-# NEBULA — agentic RTL timing closure
+# NEBULA: AI that fixes chip designs, with proof
 
-**Team PathForge · Astera Labs Nebula Challenge @ IIT Bombay · 🏆 1st place**
+**🏆 First Prize, NEBULA@IITB (Astera Labs with IIT Bombay), 21 November 2026 · Team PathForge**
 
-## The competition
+**Every chip has a speed it promises to run at. NEBULA is an AI agent that finds what is slowing a
+chip design down, fixes it, and proves that the chip still does the same job.**
 
-The Astera Labs Nebula Challenge at IIT Bombay set the digital track this problem: use generative
-AI to help a chip design meet its clock-speed target, while keeping its function unchanged.
+## ▶ See it working
 
-**Why it matters:** a chip works at its target clock speed only if every signal arrives in time.
-Engineers normally find the slow paths and rewrite the design by hand, over many rounds.
-NEBULA automates that loop and checks every change.
+**[Open the demo](https://prasad-reddi.github.io/Nebula/demo/)** and press **Start run**. It opens in
+any browser, with nothing to install.
 
-**Result:** First Prize, 21 November 2026.
+[![NEBULA demo: replay of a recorded run](images/demo_preview.jpg)](https://prasad-reddi.github.io/Nebula/demo/)
+
+It replays a real 8-hour run in about two minutes: the AI picks a slow spot, changes the design,
+and the checks accept or reject each change. Watch the failure count go from 953 to 0.
+
+## The problem, in plain words
+
+A chip works like a factory assembly line that moves to a fixed beat. At every beat, each station
+must finish its work and pass it on. If even one station is late, the next one receives wrong or
+incomplete work, and the chip can give wrong answers.
+
+Before a chip is manufactured, engineers must find every late station and redesign it. This is
+called *timing closure*. It is slow, skilled work: fixing one station can delay another, so the
+team repeats the cycle many times.
+
+## Why not simply ask an AI to fix it?
+
+An AI can suggest a faster design quickly, but it can also be confidently wrong. A mistake found
+after manufacturing cannot be patched like an app; the chip may have to be made again. So the real
+barrier to using AI here is **trust**.
+
+## What we built
+
+NEBULA is a working AI agent that runs the whole repair cycle and never takes its own word for a
+fix. **The AI proposes; proof decides.**
+
+| Step | Usual manual work | With NEBULA |
+|---|---|---|
+| Find the slow spots | Engineer reads long timing reports | Automatic, traced back to the exact lines of the design |
+| Decide the fix | Engineer's experience | AI agent picks from ranked techniques and past attempts |
+| Check it is faster | Engineer re-runs the tools | Automatic; rejected if it is not faster |
+| Check nothing broke | Testing and review | Automatic testing **and** a mathematical proof |
+| Check the cost | Compared by hand | Automatic limits on chip size and power |
+
+People still set the goals and limits, and approve exceptions.
+
+## What it achieved
+
+| Question | Result |
+|---|---|
+| Did it fix the problem? | Timing failures went from **953 to 0** on a test design with four data-security engines |
+| How many attempts? | 15: 10 accepted, 5 rejected by its own checks |
+| What did it cost? | 2.8 % more chip area and 0.09 % more power |
+| Is it better than the AI alone? | On a second design, the same AI model without NEBULA left **163 failures; NEBULA left 0** (one run each) |
+
+Full measurements: [main test design](results/crypto_soc.md) ·
+[NEBULA vs the AI alone](results/vs_plain_llm.md)
+
+**Limits, stated openly:** these are test designs checked with open-source tools, not a
+manufactured chip. One fix out of the ten was a user-approved change of gate sizes instead of an
+AI redesign. We have not yet measured the engineering time saved.
+
+## The award
+
+NEBULA@IITB asked teams to use generative AI to help a chip design meet its speed target while
+keeping its function unchanged.
 
 **Team PathForge:** Anukriti, Durga Prasad Reddi, Jaswanth Kesanam
-
-### Award
 
 <img src="images/first_prize_certificate.jpg" alt="Certificate of Achievement: First Prize in NEBULA@IITB, 21 November 2026" width="420">
 
@@ -27,11 +79,14 @@ IIT Bombay (one of the three team members' certificates; signatures blurred for 
 *Team PathForge at the award ceremony with the certificates and the INR 50,000 prize cheque from
 Astera Labs. Organizing partner: EE Department and SemiX, IIT Bombay.*
 
-## What NEBULA does
+---
 
-NEBULA is an LLM-agent pipeline that fixes setup-timing violations (signals arriving too late)
-**by rewriting RTL**, the source code of the chip. Gate sizing is used only as a last step, for a
-small remainder that RTL changes could not close. An agent proposes a change, and the change
+## Technical details
+
+*For readers with a chip-design background.*
+
+NEBULA fixes setup-timing violations by rewriting RTL. Gate sizing is used only as a last step, for
+a small remainder that RTL changes could not close. An agent proposes a change, and the change
 is kept only if it passes every gate:
 
 1. **Static timing (STA):** the targeted paths must actually get faster.
@@ -42,7 +97,7 @@ is kept only if it passes every gate:
 
 Every attempt, accepted or rejected, is recorded with its measured numbers.
 
-## How it works (high level)
+### The loop
 
 ```
  synthesize + STA ─► rank violations ─► map each failing path back to RTL lines
@@ -58,9 +113,9 @@ failed into the next iteration.
 
 *The implementation is proprietary and not part of this repository.*
 
-## Results
+### Measured results
 
-### Crypto co-processor (main benchmark)
+#### Crypto co-processor (main benchmark)
 AES-128/256, SHA-256, ChaCha20 and BLAKE2s engines behind a UART host; 10 clock domains;
 sky130 HD, typical corner.
 
@@ -78,7 +133,7 @@ sky130 HD, typical corner.
 closed by user-authorized, scoped gate sizing; everything else was RTL. Details:
 [results/crypto_soc.md](results/crypto_soc.md).
 
-### NEBULA vs a plain LLM (sensor-hub benchmark)
+#### NEBULA vs a plain LLM (sensor-hub benchmark)
 Same model, same RTL, rules, tools and iteration cap; the plain-LLM arm got no pipeline.
 
 | | NEBULA | Plain LLM |
