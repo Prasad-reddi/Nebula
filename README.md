@@ -62,6 +62,40 @@ Full measurements: [main test design](results/crypto_soc.md) ·
 manufactured chip. One fix out of the ten was a user-approved change of gate sizes instead of an
 AI redesign. We have not yet measured the engineering time saved.
 
+## Why it matters commercially
+
+- **Chip projects run late.** In the 2026 Siemens EDA and Wilson Research study, about
+  [three out of four projects missed their original schedule](https://blogs.sw.siemens.com/verificationhorizons/2026/10/28/are-we-looking-beyond-the-numbers-in-the-2026-functional-verification-study/).
+- **Companies already pay for AI in chip design.** One start-up in this field reports
+  [more than 120 deployments at semiconductor companies](https://www.businesswire.com/news/home/20260729819576/en/ChipAgents-Expands-Series-A-Funding-to-$134-Million-as-Demand-Grows-for-Agentic-AI-in-Semiconductor-Design).
+- **Trust is still the open question.** NEBULA is built around it: no AI change to the design is kept
+  without a test and a mathematical proof.
+
+**Who it is for:** chip design start-ups with few timing experts, companies that sell reusable chip
+blocks, and, later, large chip companies.
+
+## Our vision: from architecture to GDSII in days, with correctness
+
+GDSII is the final drawing file that is sent to the factory to make a chip. Going from the first
+architecture to that file normally takes a team many months. Our goal is to bring it down to **a few
+days, with every step checked**, so that a small team can build a chip with confidence.
+
+| Stage | What happens | NEBULA today |
+|---|---|---|
+| 1. Architecture | Decide what the chip must do and its main blocks | Planned |
+| 2. Design code (RTL) | Write the design | Planned |
+| 3. Timing repair | Make the design fast enough, with proof | **Working: shown in the demo** |
+| 4. Physical layout | Place the cells and wires on the chip | **Partly working:** runs automatically after timing repair, but not yet to factory-ready quality |
+| 5. GDSII | Final checks and the file for the factory | Planned |
+
+The same rule will apply at every stage: **the AI proposes; proof or measurement decides.**
+
+**Next steps**
+1. Run NEBULA on a real design block from a chip company.
+2. Repeat the results with industry-standard commercial tools and a modern manufacturing process.
+3. Measure the engineering time saved.
+4. Offer a version that runs inside the customer's own network, so that their design never leaves it.
+
 ## The award
 
 NEBULA@IITB asked teams to use generative AI to help a chip design meet its speed target while
