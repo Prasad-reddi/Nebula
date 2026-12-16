@@ -69,6 +69,15 @@ keeping its function unchanged.
 
 **Team PathForge:** Anukriti, Durga Prasad Reddi, Jaswanth Kesanam
 
+### My contribution (Durga Prasad Reddi)
+
+- **Designed the pipeline:** the sequence of steps that finds a slow spot, fixes it and checks the fix.
+- **Integrated it with the AI agent,** so that the agent proposes each change and the pipeline's
+  checks decide whether it is kept.
+- **Refined it over repeated runs,** using what failed in one run to improve the next.
+
+NEBULA was built as a team project with Anukriti and Jaswanth Kesanam.
+
 <img src="images/first_prize_certificate.jpg" alt="Certificate of Achievement: First Prize in NEBULA@IITB, 21 November 2026" width="420">
 
 *Certificate of Achievement for the First Prize in NEBULA@IITB, organized by Astera Labs with
