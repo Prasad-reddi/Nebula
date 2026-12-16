@@ -11,11 +11,16 @@ AI to help a chip design meet its clock-speed target, while keeping its function
 Engineers normally find the slow paths and rewrite the design by hand, over many rounds.
 NEBULA automates that loop and checks every change.
 
-**Result:** 1st place.
+**Result:** First Prize, 21 November 2026.
 
 **Team PathForge:** Anukriti, Durga Prasad Reddi, Jaswanth Kesanam
 
 ### Award
+
+<img src="images/first_prize_certificate.jpg" alt="Certificate of Achievement: First Prize in NEBULA@IITB, 21 November 2026" width="420">
+
+*Certificate of Achievement for the First Prize in NEBULA@IITB, organized by Astera Labs with
+IIT Bombay (one of the three team members' certificates; signatures blurred for privacy).*
 
 ![Team PathForge receiving the NEBULA award from Astera Labs](images/award_ceremony.jpg)
 
